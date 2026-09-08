@@ -3,8 +3,8 @@
 namespace MediaWiki\Extension\EventStreamConfig;
 
 use MediaWiki\Api\ApiBase;
+use MediaWiki\Api\ApiMain;
 use MediaWiki\Api\ApiResult;
-use MediaWiki\MediaWikiServices;
 use Wikimedia\ParamValidator\ParamValidator;
 
 /**
@@ -62,6 +62,14 @@ class ApiStreamConfigs extends ApiBase {
 	 */
 	private const API_PARAM_ANY_CONSTRAINTS = 'any_constraints';
 
+	public function __construct(
+		ApiMain $mainModule,
+		string $moduleName,
+		private readonly StreamConfigs $streamConfigs,
+	) {
+		parent::__construct( $mainModule, $moduleName );
+	}
+
 	/**
 	 * @inheritDoc
 	 */
@@ -76,11 +84,7 @@ class ApiStreamConfigs extends ApiBase {
 		$settingsConstraints = $constraints ? self::multiParamToAssocArray( $constraints ) : null;
 		$anySettingsConstraints = $anyConstraints ? self::multiParamToListOfAssocArrays( $anyConstraints ) : null;
 
-		$streamConfigs = MediaWikiServices::getInstance()->getService(
-			'EventStreamConfig.StreamConfigs'
-		);
-
-		$result = $streamConfigs->get(
+		$result = $this->streamConfigs->get(
 			$targetStreams,
 			$settingsConstraints,
 			$anySettingsConstraints

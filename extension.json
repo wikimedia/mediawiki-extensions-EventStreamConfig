@@ -19,7 +19,12 @@
 		]
 	},
 	"APIModules": {
-		"streamconfigs": "MediaWiki\\Extension\\EventStreamConfig\\ApiStreamConfigs"
+		"streamconfigs": {
+			"class": "MediaWiki\\Extension\\EventStreamConfig\\ApiStreamConfigs",
+			"services": [
+				"EventStreamConfig.StreamConfigs"
+			]
+		}
 	},
 	"ServiceWiringFiles": [
 		"includes/ServiceWiring.php"
