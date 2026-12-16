@@ -11,5 +11,6 @@
 	"apihelp-streamconfigs-param-constraints": "تصفية النتائج لإدخالات تكوين الدفق التي تحتوي على هذه الإعدادات",
 	"apihelp-streamconfigs-example-1": "احصل على تكوينات الدفق لقائمة التدفقات",
 	"apihelp-streamconfigs-example-2": "احصل على تكوين الدفق للتدفقات مع جميع الإعدادات",
-	"apihelp-streamconfigs-example-3": "احصل على تهيئة الدفق للتدفقات ذات الإعدادات المطابقة لهذه القيود"
+	"apihelp-streamconfigs-example-3": "احصل على تهيئة الدفق للتدفقات ذات الإعدادات المطابقة لهذه القيود",
+	"apihelp-streamconfigs-example-4": "احصل على إعدادات البث للبث الذي يحتوي على إعداد واحد أو أكثر يطابق هذه القيود"
 }
